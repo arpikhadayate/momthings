@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Stock Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>📈 Stock Tracker</h1>
+                <button class="hamburger" onclick="toggleMenu()">☰</button>
+            </div>
+            
+            <nav id="menu" class="nav-menu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="settings.html" class="nav-link active">⚙️ Settings</a>
+                <a href="#" class="nav-link" onclick="logout()">Logout</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <!-- User Management -->
+                <div class="panel">
+                    <h2>👥 User Management</h2>
+                    
+                    <div class="settings-section">
+                        <h3>Create New User</h3>
+                        <div class="form-group">
+                            <label for="userName">Name:</label>
+                            <input type="text" id="userName" placeholder="e.g., Mom, Dad, Sister">
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email:</label>
+                            <input type="email" id="userEmail" placeholder="email@example.com">
+                        </div>
+                        <button class="btn-primary" onclick="createUser()">+ Create User</button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Existing Users</h3>
+                        <table id="usersList" class="compact-table"></table>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Set Default User</h3>
+                        <p>Default user will be auto-loaded on page refresh</p>
+                        <select id="defaultUserSelect" onchange="setDefaultUser()">
+                            <option value="">Select Default User</option>
+                        </select>
+                        <p id="currentDefault" class="info-text"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
